@@ -5,6 +5,7 @@
   "ignorePatterns": [
     "*.gen.ts",
     "packages/db/drizzle",
-    "apps/directory/public/map.json"
+    "apps/directory/public/map.json",
+    "apps/directory/src/features/dayhomes/get_dayhome/public_listings.json"
   ]
 }
