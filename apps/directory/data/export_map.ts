@@ -1,44 +1,19 @@
 import "dotenv/config.js";
 import { createDatabase } from "@dayhome/db/client";
-import { dayhome } from "@dayhome/db/schema";
-import { asc, sql } from "drizzle-orm";
-import { randomUUID } from "node:crypto";
-import { rename, rm, writeFile } from "node:fs/promises";
+import { readFile } from "node:fs/promises";
 import z from "zod";
-import { ListDayhomesSchema } from "../src/features/dayhomes/dayhome_map/list_dayhomes_schema.ts";
+import {
+  type DirectoryExportRow,
+  writeDirectorySnapshot,
+} from "./write_directory_snapshot.ts";
 
 const database = createDatabase(z.url().parse(process.env.DATABASE_URL));
-const rows = await database
-  .select({
-    id: dayhome.id,
-    name: dayhome.name,
-    isLicensed: dayhome.isLicensed,
-    ageGroups: dayhome.ageGroups,
-    location: dayhome.location,
-  })
-  .from(dayhome)
-  .where(
-    sql`ST_Within(
-      ST_SetSRID(${dayhome.location}, 4326),
-      ST_MakeEnvelope(-113.715512, 53.335624, -113.270719, 53.71737, 4326)
-    )`,
-  )
-  .orderBy(asc(dayhome.id))
-  .limit(1000)
+const query = await readFile(
+  new URL("./export_directory.sql", import.meta.url),
+  "utf8",
+);
+const rows = await database.$client
+  .unsafe<DirectoryExportRow[]>(query)
   .finally(() => database.$client.end());
 
-const markers = ListDayhomesSchema.parse(rows);
-const output = new URL("../public/map.json", import.meta.url);
-const temporaryOutput = new URL(`./.map_${randomUUID()}.tmp`, output);
-
-try {
-  const markersJson = markers
-    .map((marker) => JSON.stringify(marker))
-    .join(",\n");
-  await writeFile(temporaryOutput, `[\n${markersJson}\n]\n`);
-  await rename(temporaryOutput, output);
-} finally {
-  await rm(temporaryOutput, { force: true });
-}
-
-console.info(`Exported ${markers.length} map markers.`);
+await writeDirectorySnapshot(rows);

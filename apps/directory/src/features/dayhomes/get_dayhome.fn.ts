@@ -1,4 +1,5 @@
 import { getDayhome } from "./get_dayhome/get_dayhome.server";
+import { admin } from "@/lib/auth/admin_middleware";
 import { db } from "@/lib/db/db_middleware";
 import { pattern } from "@/lib/utils/nanoid";
 import { createServerFn } from "@tanstack/react-start";
@@ -13,7 +14,7 @@ export type GetDayhomeResponse = NonNullable<
 >;
 
 export const getDayhomeFn = createServerFn({ method: "GET" })
-  .middleware([db])
+  .middleware([admin, db])
   .validator(GetDayhomeRequest)
   .handler(async ({ data, context }) => {
     const { db } = context;

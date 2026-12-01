@@ -36,12 +36,14 @@ Uses Tailwind CSS for styling, and PostgreSQL as database.
 From the repository root, run `pnpm --filter @dayhome/directory run deploy`.
 Cloudflare manages the production secrets.
 
-The map loads the committed `public/map.json` asset. Cloudflare serves it directly
-and the normal build includes the file. To refresh the snapshot, run
+The map, listing previews and pages, and sitemap use a committed catalog snapshot.
+Cloudflare serves `public/map.json` and `public/sitemap.xml` directly. The Worker
+renders listing pages using the bundled `public_listings.json` snapshot.
+
+After changing listings in admin or importing catalog data, run
 `pnpm directory data:export-map` from the repository root with `DATABASE_URL`
-set to the directory catalog to export, then commit the updated file. For local
-testing with different listing IDs, generate the map from the same database as
-the listing pages.
+set to the directory catalog. Commit the three generated files together and
+deploy to publish the updates. Admin reads and writes the live catalog.
 
 To publish a vacancy, add the listing ID and the last available date to
 `src/features/show_vacancy/vacancies.ts` and deploy. Vacancy badges and the map

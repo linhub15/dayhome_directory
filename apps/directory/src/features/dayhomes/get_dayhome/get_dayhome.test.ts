@@ -3,7 +3,7 @@ import { test } from "node:test";
 import { createDatabase } from "@dayhome/db/client";
 import { getDayhome } from "./get_dayhome.server";
 
-test("public listing SQL does not require the agency tenant column", () => {
+test("live directory listing SQL does not require the agency tenant column", () => {
   // SQL generation does not open a connection.
   const database = createDatabase("postgres://localhost/unused");
   const query = getDayhome(database, "7gbkddueE0").toSQL();

@@ -4,10 +4,8 @@ import { PinnedMap } from "@/components/ui/pinned_map";
 import { AgeGroupBadge } from "@/features/dayhomes/dayhome_map/components/age_group_badge.tsx";
 import { DayhomeTitle } from "@/features/dayhomes/dayhome_map/components/dayhome_title.tsx";
 import { LicensedBadge } from "@/features/dayhomes/dayhome_map/components/licensed_badge.tsx";
-import {
-  type GetDayhomeResponse,
-  getDayhomeFn,
-} from "@/features/dayhomes/get_dayhome.fn";
+import type { GetDayhomeResponse } from "@/features/dayhomes/get_dayhome.fn";
+import { getPublicDayhomeFn } from "@/features/dayhomes/get_dayhome/get_public_dayhome.fn.ts";
 import { weekdayIso } from "@/lib/constants/weekday";
 import { SEO_META } from "@/config/seo_meta";
 import { googleDirections } from "@/lib/geocoding/constant_data";
@@ -25,7 +23,7 @@ import {
 export const Route = createFileRoute("/directory/$id/")({
   ssr: true,
   loader: async ({ params }) => {
-    const dayhome = await getDayhomeFn({ data: { id: params.id } });
+    const dayhome = await getPublicDayhomeFn({ data: { id: params.id } });
     if (!dayhome) {
       throw notFound();
     }
@@ -78,7 +76,7 @@ function RouteComponent() {
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{
-          __html: JSON.stringify(structuredData),
+          __html: JSON.stringify(structuredData).replaceAll("<", "\\u003c"),
         }}
       />
 

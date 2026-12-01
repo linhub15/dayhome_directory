@@ -2,7 +2,7 @@ import type { Database } from "@dayhome/db/client";
 
 export function getDayhome(database: Database, id: string) {
   return database.query.dayhome.findFirst({
-    // Public listings must not depend on agency-only schema additions.
+    // The directory database may predate agency-only schema additions.
     columns: {
       id: true,
       name: true,

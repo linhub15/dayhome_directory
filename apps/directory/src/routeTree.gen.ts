@@ -15,7 +15,6 @@ import { Route as wwwHomeRouteImport } from './routes/(www)/home'
 import { Route as wwwInfoRouteImport } from './routes/(www)/info'
 import { Route as wwwLoginRouteImport } from './routes/(www)/login'
 import { Route as wwwPrivacyRouteImport } from './routes/(www)/privacy'
-import { Route as wwwSitemapDotxmlRouteImport } from './routes/(www)/sitemap[.]xml'
 import { Route as AdminIndexRouteImport } from './routes/admin/index'
 import { Route as MapIndexRouteImport } from './routes/map/index'
 import { Route as ProfileIndexRouteImport } from './routes/profile/index'
@@ -51,11 +50,6 @@ const wwwLoginRoute = wwwLoginRouteImport.update({
 const wwwPrivacyRoute = wwwPrivacyRouteImport.update({
   id: '/(www)/privacy',
   path: '/privacy',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const wwwSitemapDotxmlRoute = wwwSitemapDotxmlRouteImport.update({
-  id: '/(www)/sitemap.xml',
-  path: '/sitemap.xml',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AdminIndexRoute = AdminIndexRouteImport.update({
@@ -96,7 +90,6 @@ export interface FileRoutesByFullPath {
   '/info': typeof wwwInfoRoute
   '/login': typeof wwwLoginRoute
   '/privacy': typeof wwwPrivacyRoute
-  '/sitemap.xml': typeof wwwSitemapDotxmlRoute
   '/admin/': typeof AdminIndexRoute
   '/map/': typeof MapIndexRoute
   '/profile/': typeof ProfileIndexRoute
@@ -111,7 +104,6 @@ export interface FileRoutesByTo {
   '/info': typeof wwwInfoRoute
   '/login': typeof wwwLoginRoute
   '/privacy': typeof wwwPrivacyRoute
-  '/sitemap.xml': typeof wwwSitemapDotxmlRoute
   '/admin': typeof AdminIndexRoute
   '/map': typeof MapIndexRoute
   '/profile': typeof ProfileIndexRoute
@@ -127,7 +119,6 @@ export interface FileRoutesById {
   '/(www)/info': typeof wwwInfoRoute
   '/(www)/login': typeof wwwLoginRoute
   '/(www)/privacy': typeof wwwPrivacyRoute
-  '/(www)/sitemap.xml': typeof wwwSitemapDotxmlRoute
   '/admin/': typeof AdminIndexRoute
   '/map/': typeof MapIndexRoute
   '/profile/': typeof ProfileIndexRoute
@@ -144,7 +135,6 @@ export interface FileRouteTypes {
     | '/info'
     | '/login'
     | '/privacy'
-    | '/sitemap.xml'
     | '/admin/'
     | '/map/'
     | '/profile/'
@@ -159,7 +149,6 @@ export interface FileRouteTypes {
     | '/info'
     | '/login'
     | '/privacy'
-    | '/sitemap.xml'
     | '/admin'
     | '/map'
     | '/profile'
@@ -174,7 +163,6 @@ export interface FileRouteTypes {
     | '/(www)/info'
     | '/(www)/login'
     | '/(www)/privacy'
-    | '/(www)/sitemap.xml'
     | '/admin/'
     | '/map/'
     | '/profile/'
@@ -190,7 +178,6 @@ export interface RootRouteChildren {
   wwwInfoRoute: typeof wwwInfoRoute
   wwwLoginRoute: typeof wwwLoginRoute
   wwwPrivacyRoute: typeof wwwPrivacyRoute
-  wwwSitemapDotxmlRoute: typeof wwwSitemapDotxmlRoute
   AdminIndexRoute: typeof AdminIndexRoute
   MapIndexRoute: typeof MapIndexRoute
   ProfileIndexRoute: typeof ProfileIndexRoute
@@ -239,13 +226,6 @@ declare module '@tanstack/react-router' {
       path: '/privacy'
       fullPath: '/privacy'
       preLoaderRoute: typeof wwwPrivacyRouteImport
-      parentRoute: typeof rootRouteImport
-    }
-    '/(www)/sitemap.xml': {
-      id: '/(www)/sitemap.xml'
-      path: '/sitemap.xml'
-      fullPath: '/sitemap.xml'
-      preLoaderRoute: typeof wwwSitemapDotxmlRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/admin/': {
@@ -314,7 +294,6 @@ const rootRouteChildren: RootRouteChildren = {
   wwwInfoRoute: wwwInfoRoute,
   wwwLoginRoute: wwwLoginRoute,
   wwwPrivacyRoute: wwwPrivacyRoute,
-  wwwSitemapDotxmlRoute: wwwSitemapDotxmlRoute,
   AdminIndexRoute: AdminIndexRoute,
   MapIndexRoute: MapIndexRoute,
   ProfileIndexRoute: ProfileIndexRoute,
